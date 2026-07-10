@@ -1,0 +1,144 @@
+<!--
+	THIS EXAMPLE WAS DOWNLOADED FROM https://echarts.apache.org/examples/en/editor.html?c=area-basic&lang=js&code=lVTNbtswDL73KXjY4Bbo3MSuEzvNAnQFtssOw1r0sCJAaVtJBFiWIctd0iIPs9fYtS82ypIdZ91lutD8xL-PpCwrzWUJH-HlBEBzXbBZ-0kK2-oZePeyaASDnEG2aZ4QMGtEU2COUEkFWEo4DUbjCSAEoyA6gw_wGZ9ZSfc3qEp8_Z0iYXdYMSVff9Hnt0--d95mKNjKZMhYqZnyCNqfn5gqpCw0r_o6FF-vmSJD3PLaua6kEqjJbQarpswMh9MKFYr6zLkBZLKsNVTEzd48jJZX7kox3agSHp0KME8X714q32S4x6Jh-_lFupin6mLRm9wc0591Pk-tPQhhXJz1o0207zmtFc87Qo52_N5xIX4bA0QdkEqtpSBkTFAfYntNxXUxShQ0KO-6lM7HAF9lhqYTdCF4nhdscPcFqaHh6AB8lxo1xXBQKhuamdq1dissambxHDVRfXC8PDNq79yIqRWxFUkrgpHL2FoGYwsGVoRWXFoRGWIAy57ebkhP7ypDr23tgARBd1R2AadCnP0P8Sh6SzwZ9bkNyR_StNwS7TbIlcHLmufMFkwO_7CoCzJQPflugIFJYddg2SaqmeKMWB6ncdT-WrA-mstR8NLwcmAtpNSbGb2OhibVgTuRysI8Ka6yvgsdfsufKU7cWx-PFiBIIt9tQ6uOx75rmznTyaVPvp16mUz95KBGydgPD2oYx0PfJIz9ycB3Eg3VcBr7wSBUQL5Os11rHw2xv9W7w-_JnJ88Nz0IHWCHaQ4qhm-sZYUZ1ztaeT_sEhxcmKg2WB9W0P5lsoYAz47NLoAdpxvqyf7qDw&enc=deflate
+	⚠ Please be aware that this chart is not an official demo of Apache ECharts but is made by user-generated code.
+-->
+<!DOCTYPE html>
+<html lang="en" style="height: 100%">
+<head>
+  <meta charset="utf-8">
+</head>
+<body style="height: 100%; margin: 0">
+  <div id="container" style="height: 100%"></div>
+
+  
+  <script type="text/javascript" src="https://fastly.jsdelivr.net/npm/echarts@5/dist/echarts.min.js"></script>
+  
+  <!-- Uncomment this line if you want to dataTool extension
+  <script type="text/javascript" src="https://fastly.jsdelivr.net/npm/echarts@5/dist/extension/dataTool.min.js"></script>
+  -->
+  <!-- Uncomment this line if you want to use gl extension
+  <script type="text/javascript" src="https://echarts.apache.org/en/js/vendors/echarts-gl/dist/echarts-gl.min.js"></script>
+  -->
+  <!-- Uncomment this line if you want to echarts-stat extension
+  <script type="text/javascript" src="https://echarts.apache.org/en/js/vendors/echarts-stat/dist/ecStat.min.js"></script>
+  -->
+  <!-- Uncomment this line if you want to echarts-graph-modularity extension
+  <script type="text/javascript" src="https://echarts.apache.org/en/js/vendors/echarts-graph-modularity/dist/echarts-graph-modularity.min.js"></script>
+  -->
+  <!-- Uncomment this line if you want to use map
+  <script type="text/javascript" src="https://fastly.jsdelivr.net/npm/echarts@4.9.0/map/js/world.js"></script>
+  -->
+  <!-- Uncomment these two lines if you want to use bmap extension
+  <script type="text/javascript" src="https://api.map.baidu.com/api?v=3.0&ak=YOUR_API_KEY"></script>
+  <script type="text/javascript" src="https://fastly.jsdelivr.net/npm/echarts@5/dist/extension/bmap.min.js"></script>
+  -->
+
+  <script type="text/javascript">
+    var dom = document.getElementById('container');
+    var myChart = echarts.init(dom, null, {
+      renderer: 'canvas',
+      useDirtyRect: false
+    });
+    var app = {};
+    
+    var option;
+
+    option = {
+  title: {
+    text: 'Volume de chuva acumulada por ano (2016 a 2025) - Fazenda Carnaúba - Taperoá - PB.',
+    left: 'center'
+  },
+
+  tooltip: {
+    trigger: 'axis',
+    formatter: function(params) {
+      const p = params[0];
+      return `
+        <b>${p.axisValue}</b><br/>
+        Chuva acumulada: <b>${p.value} mm</b>
+      `;
+    }
+  },
+
+  grid: {
+    left: '8%',
+    right: '5%',
+    bottom: '15%'
+  },
+
+  xAxis: {
+    name: 'Ano',
+    nameLocation: 'middle',
+    nameGap: 30,
+    nameRotate: 0,
+    boundaryGap: false,
+    data: [
+      '2016','2017','2018','2019','2020',
+      '2021','2022','2023','2024','2025'
+    ]
+  },
+
+  yAxis: {
+    type: 'value',
+    name: 'Total (mm)',
+    nameLocation: 'middle',
+    nameGap: 55,
+    nameRotate: 90
+  },
+
+  dataZoom: [
+    {
+      type: 'inside'
+    },
+    {
+      type: 'slider',
+      bottom: 20
+    }
+  ],
+
+  series: [
+    {
+      name: 'Chuva acumulada',
+      type: 'line',
+
+      smooth: true,
+
+      symbol: 'circle',
+      symbolSize: 8,
+
+      data: [
+        295.0,
+        211.5,
+        764.8,
+        497.9,
+        591.3,
+        388.5,
+        938.6,
+        465.6,
+        378.2,
+        528.5
+      ],
+
+      lineStyle: {
+        width: 3
+      },
+
+      areaStyle: {
+        opacity: 0.35
+      },
+
+      emphasis: {
+        focus: 'series'
+      }
+    }
+  ]
+};
+
+    if (option && typeof option === 'object') {
+      myChart.setOption(option);
+    }
+
+    window.addEventListener('resize', myChart.resize);
+  </script>
+</body>
+</html>
