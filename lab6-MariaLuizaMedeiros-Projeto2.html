@@ -1,0 +1,171 @@
+<!--
+	THIS EXAMPLE WAS DOWNLOADED FROM https://echarts.apache.org/examples/en/editor.html?c=bar-negative2&code=lVXdatswFL7PUwg6cAKt69j5dZuMdrRj0EFZxy5WApVtJRHIkpHlNmnJw4xd7B12mxfbkS07dhpa5otEn3x-Pn3n6DgUPFWI4YCwb3SxVGiCXloIJSKligruI0vqbau1OWu1RKL3jImiihE_XwIgKwW2P7CkePtn-1ugCKNwmT1ihMMszhgGnAiJMBeo7TrdAcLIddx-B52ga_xMOLz_hCXH278Bhr3vOCFSbH_B8vbSOs6TMDLXSULCFZEWbG2OW5qIEEzRpKIChBdEgiFe0dS46uWtoNqxtAPLdQIHsNIljsSTjpdH1H9zIWOscuN5xkN96naCJY7TTuVdKJeAGsWbe2cGEhXv6By1E_sRs4ygyQTxjLGdI0KSqExyZJ0HUy3F-WkwPQ_k6fSOxLlAWPOkoJaODIli_Z_LaltnJsqmzGWCPUCwDy-JzXFMNlXEXUF8ZAxyVrYS13RFona3s0FxrO0fisibSteFpFElqgB9x069DiOD8v7wUc_AQCglYh91PaeKtLoA-atQheo5DVMdzbnZPe047tRe3ogQm3aMaRSxuuNnDNQ8kz1NGFU3lFeNCWwB3an1rldrJCKcLklUlL44el2A9QHawIMshFw3mV9w8T9s-4ZthBX20b1Jb-leMKYFGjbQqIHGdeQ6DdRtILeBvAbqNVC_UGJWKaAJ_hS6nAXJvZtDeUqj8nRGry88Iisf6eJX12n_wjHwkm-5we8sJ_BI0wyzr1q0ZhkEV5RnIisveERjAmy06EbcmML6pO-UEEP4QYlCzEIYSoHuCiUzUuwKSWG2QPglrJ4hBWYHR89ep-8aPYVrS6BlDqoVYO1p9pqlh96AEVEKAp4ovx7Af-TZ_eNiPvv1MW2U1U-_79neIV93MLDH7ziPPbt30Ndx7dG7iR27e8i5N_Rs5x3n2hGHQOFt4y5k8gwqGiOfsorEr252KJh4a2xX4znf35_R5WQ-CvOnmra1QdtwnE6Qgz6CvXd54Q5dC0Gdj66uBvDUfIvBUjZJ3k_FaXek0qV4qrfi3lfIegk2r8fUDL7K_wA&enc=deflate
+	⚠ Please be aware that this chart is not an official demo of Apache ECharts but is made by user-generated code.
+-->
+<!DOCTYPE html>
+<html lang="en" style="height: 100%">
+<head>
+  <meta charset="utf-8">
+</head>
+<body style="height: 100%; margin: 0">
+  <div id="container" style="height: 100%"></div>
+
+  
+  <script type="text/javascript" src="https://fastly.jsdelivr.net/npm/echarts@5/dist/echarts.min.js"></script>
+  
+  <!-- Uncomment this line if you want to dataTool extension
+  <script type="text/javascript" src="https://fastly.jsdelivr.net/npm/echarts@5/dist/extension/dataTool.min.js"></script>
+  -->
+  <!-- Uncomment this line if you want to use gl extension
+  <script type="text/javascript" src="https://echarts.apache.org/en/js/vendors/echarts-gl/dist/echarts-gl.min.js"></script>
+  -->
+  <!-- Uncomment this line if you want to echarts-stat extension
+  <script type="text/javascript" src="https://echarts.apache.org/en/js/vendors/echarts-stat/dist/ecStat.min.js"></script>
+  -->
+  <!-- Uncomment this line if you want to echarts-graph-modularity extension
+  <script type="text/javascript" src="https://echarts.apache.org/en/js/vendors/echarts-graph-modularity/dist/echarts-graph-modularity.min.js"></script>
+  -->
+  <!-- Uncomment this line if you want to use map
+  <script type="text/javascript" src="https://fastly.jsdelivr.net/npm/echarts@4.9.0/map/js/world.js"></script>
+  -->
+  <!-- Uncomment these two lines if you want to use bmap extension
+  <script type="text/javascript" src="https://api.map.baidu.com/api?v=3.0&ak=YOUR_API_KEY"></script>
+  <script type="text/javascript" src="https://fastly.jsdelivr.net/npm/echarts@5/dist/extension/bmap.min.js"></script>
+  -->
+
+  <script type="text/javascript">
+    var dom = document.getElementById('container');
+    var myChart = echarts.init(dom, null, {
+      renderer: 'canvas',
+      useDirtyRect: false
+    });
+    var app = {};
+    
+    var option;
+
+    const labelRight = {
+  position: 'right'
+};
+
+option = {
+  title: {
+    text: 'Variação da chuva acumulada por ano (2016 a 2025) - Fazenda Carnaúba - Taperoá - PB',
+    left: 'center'
+  },
+
+  tooltip: {
+    trigger: 'axis',
+    axisPointer: {
+      type: 'shadow'
+    },
+    formatter: function(params) {
+      const p = params[0];
+
+      if (p.value == null) {
+        return '<b>2016</b><br/>Sem ano anterior para comparação.';
+      }
+
+      return `<b>${p.name}</b><br/>Variação: <b>${p.value.toFixed(1)} mm</b>`;
+    }
+  },
+
+  grid: {
+    top: 90,
+    left: 80,
+    right: 40,
+    bottom: 130
+  },
+
+  xAxis: {
+    type: 'value',
+    name: 'Variação (mm)',
+    nameLocation: 'middle',
+    nameGap: 30,
+    splitLine: {
+      lineStyle: {
+        type: 'dashed'
+      }
+    }
+  },
+
+  yAxis: {
+    type: 'category',
+    name: 'Ano',
+    nameLocation: 'middle',
+    nameGap: 50,
+    data: [
+      '2016',
+      '2017',
+      '2018',
+      '2019',
+      '2020',
+      '2021',
+      '2022',
+      '2023',
+      '2024',
+      '2025'
+    ]
+  },
+
+  dataZoom: [
+    {
+      type: 'inside',
+      yAxisIndex: 0
+    },
+    {
+      type: 'slider',
+      yAxisIndex: 0
+    }
+  ],
+
+  visualMap: {
+    type: 'continuous',
+    dimension: 0,
+    min: -500,
+    max: 600,
+    calculable: true,
+    orient: 'horizontal',
+    left: 'center',
+    bottom: 10
+  },
+
+  series: [
+    {
+      type: 'bar',
+
+      data: [
+        null,
+        { value: -83.5, label: labelRight },
+        553.3,
+        { value: -266.9, label: labelRight },
+        93.4,
+        { value: -202.8, label: labelRight },
+        550.1,
+        { value: -473.0, label: labelRight },
+        { value: -87.4, label: labelRight },
+        150.3
+      ],
+
+      itemStyle: {
+        color: function(params) {
+          if (params.value == null) return '#cccccc';
+          return params.value >= 0 ? '#3BA272' : '#EE6666';
+        }
+      },
+
+      label: {
+        show: true,
+        formatter: '{b}'
+      }
+    }
+  ]
+};
+
+    if (option && typeof option === 'object') {
+      myChart.setOption(option);
+    }
+
+    window.addEventListener('resize', myChart.resize);
+  </script>
+</body>
+</html>
